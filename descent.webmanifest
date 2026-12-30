@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "DESCENT — V5.1 Redefined",
+  "short_name": "DESCENT",
+  "description": "Compete on urban streets, ride mountain trails and find new lines across 19 offline venues.",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": [
+    {"src":"icon192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

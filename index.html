@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101112" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Ride 19 urban, downhill and freeride locations. Ride offline, tune your bike and chase your local ghost."
+    />
+    <link rel="icon" href="icon192.png" />
+    <link rel="apple-touch-icon" href="icon180.png" />
+    <link rel="manifest" href="descent.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <title>DESCENT / V5.1 Redefined</title>
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 52 36">
+          <path
+            d="M11 2h23c11 0 16 8 13 17C43 30 36 34 24 34H2l4-11h20c4 0 7-2 8-5s0-5-4-5H8z"
+            fill="currentColor"
+          />
+          <path d="M1 15h22l-2 6H-1z" fill="currentColor" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M4 8l8 8 8-8" /></symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <path d="M2 12 Q12 -2 22 12 Q12 26 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="restart" viewBox="0 0 24 24"><path d="M5 6v5h5M5 11a8 8 0 1 1 1 6" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16" /></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></symbol>
+        <symbol id="jump" viewBox="0 0 24 24"><path d="M4 16l8-8 8 8M4 9l8-8 8 8M4 22h16" /></symbol>
+        <symbol id="weight" viewBox="0 0 24 24">
+          <circle cx="6" cy="17" r="4" />
+          <circle cx="18" cy="10" r="4" />
+          <path d="M6 17l12-7M7 10l7-4" />
+        </symbol>
+        <symbol id="tilt" viewBox="0 0 24 24">
+          <path d="M2 12h20M12 2v20" />
+          <circle cx="12" cy="12" r="7" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="M3 12l6 6L21 6" /></symbol>
+        <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4c5-5 10 4 16 0v10c-6 4-11-5-16 0" /></symbol>
+      </defs>
+    </svg>
+    <canvas id="world" aria-label="3D downhill course"></canvas>
+    <div id="lens"></div>
+    <main id="menu" hidden></main>
+    <div id="controls" hidden>
+      <div id="hud">
+        <div class="instrument"><span id="speed">0</span><span id="unit">KM/H</span></div>
+        <div class="times"><strong id="time">00:00.000</strong><label id="sector">01 / 06</label></div>
+        <div id="trackbar">
+          <div id="fill"></div>
+          <i></i>
+        </div>
+        <div id="position" hidden></div>
+        <div id="wear" hidden></div>
+        <div id="attempt" hidden></div><div id="trick" hidden></div>
+        <div id="lineName" hidden></div><div id="guide" hidden></div>
+        <div id="split" hidden></div>
+      </div>
+      <div id="actions">
+        <button data-input="zero" id="zero" aria-label="Calibrate">
+          <svg><use href="#tilt" /></svg>
+        </button>
+        <button data-input="look" aria-label="Hold to look back">
+          <svg><use href="#camera" /></svg>
+        </button>
+        <button data-input="startOver" id="startOver" aria-label="Start over" title="Start over from the start line">
+          <svg><use href="#restart" /></svg><span>Start over</span>
+        </button>
+        <button data-input="pause" aria-label="Pause">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </div>
+      <div class="pads">
+        <button data-input="brake" id="brake">BRAKE</button><button data-input="pedal" id="pedal">PEDAL</button>
+        <button id="spin" data-input="spin" aria-label="360" hidden>360°</button><button data-input="pump" id="pump">PUMP</button><button data-input="jump" id="hop" aria-label="Jump">
+          <svg><use href="#jump" /></svg>
+        </button>
+        <button data-input="manual" id="manual" aria-label="Manual">
+          <svg><use href="#weight" /></svg>
+        </button>
+        <div data-input="stick" id="stick" role="slider" aria-label="Steer"><b>‹</b><span></span><b>›</b></div>
+      </div>
+    </div>
+    <div id="sweep" hidden><b></b></div><div id="banner" hidden></div>
+    <div id="review" hidden>
+      <span id="shotTitle">HIGHLIGHTS</span><button data-review="again">Restart</button
+      ><button data-review="exit">Skip ›</button><i id="shotBar"></i>
+    </div>
+    <div id="boot">
+      <svg><use href="#logo" /></svg>
+      <div>
+        <strong>DESCENT</strong><label id="status">Loading the hill</label><i></i>
+        <div id="problemActions" hidden>
+          <p id="problemText"></p>
+          <button class="button" id="showLog">Diagnostics</button>
+          <button class="button" id="reload">Reload</button>
+        </div>
+      </div>
+    </div>
+    <div id="portrait">
+      <svg><use href="#logo" /></svg>
+      <h2>Turn to landscape</h2>
+      <p>Rotate your phone to ride. Turn off Portrait Orientation Lock if needed.</p>
+    </div>
+    <dialog id="diagnostics">
+      <h3>Diagnostics</h3>
+      <p>Local to this browser. Latest incidents appear first below the current state.</p>
+      <textarea id="report" readonly aria-label="Local diagnostic report"></textarea>
+      <div class="btns">
+        <button class="button" id="copyLog">Copy report</button
+        ><button class="button go" id="closeLog">Close</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="game.js"></script>
+    <script>
+      window.addEventListener('error', function (e) {
+        if (!document.getElementById('boot').hidden && document.getElementById('problemActions').hidden)
+          document.querySelector('#status').textContent = 'Could not load · check the deployment and reload';
+      });
+      if (location.protocol === 'file:')
+        document.querySelector('#status').textContent = 'Open the hosted page over HTTPS. See README.md.';
+    </script>
+  </body>
+</html>
